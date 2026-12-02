@@ -432,8 +432,8 @@ footer{padding-top:3.5rem}
     </div>
     <div class="vid-frame reveal">
       <div class="vid-player" id="vidPlayer">
-        <video id="pilotVideo" playsinline preload="metadata" poster="slotboost-pilot-poster.jpg" aria-label="Slotboost.io pilot walkthrough video">
-          <source src="slotboost-pilot.mp4" type="video/mp4">
+        <video id="pilotVideo" playsinline preload="metadata" poster="video/slotboost-pilot-poster.jpg" aria-label="Slotboost.io pilot walkthrough video">
+          <source src="video/slotboost-pilot.mp4" type="video/mp4">
         </video>
         <button type="button" class="vid-big" id="vidBig" aria-label="Play video"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></button>
         <div class="vid-msg">This video couldn't be loaded. <a href="video/slotboost-pilot.mp4" style="text-decoration:underline">Try downloading it</a>.</div>
@@ -451,6 +451,7 @@ footer{padding-top:3.5rem}
           <button type="button" class="vid-btn" data-rate="1">1x</button>
           <button type="button" class="vid-btn" data-rate="1.5">1.5x</button>
           <button type="button" class="vid-btn" data-rate="2">2x</button>
+          <button type="button" class="vid-btn" data-rate="3">3x</button>
         </div>
         <div class="vid-actions">
           <button type="button" class="vid-btn" id="vidFs">Full screen</button>
@@ -605,7 +606,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     const rateBtns=[...document.querySelectorAll('[data-rate]')];
     const speedBtn=document.getElementById('vcSpeed');
     const fill=document.getElementById('vcFill'),timeEl=document.getElementById('vcTime'),seek=document.getElementById('vcSeek');
-    const rates=[1,1.5,2];
+    const rates=[1,1.5,2,3];
     const fmt=t=>{if(!isFinite(t))t=0;const m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+(s<10?'0':'')+s};
     const toggle=()=>{
       if(vid.paused||vid.ended){const p=vid.play();if(p&&p.catch)p.catch(()=>{})}else vid.pause();

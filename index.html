@@ -282,15 +282,21 @@ footer{padding-top:3.5rem}
 .cta .wl-btns .btn-login{background:rgba(255,255,255,.12);color:#fff;box-shadow:none}
 .cta .wl-btns .btn-login:hover{background:rgba(255,255,255,.22)}
 .wl-btns .btn-login{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
-
-/* Compliance */
-@media(max-width:1024px){.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.grid2 .card{min-height:240px}
-.card .badge{align-self:flex-start;font-size:.72rem;font-weight:500;padding:.35rem .9rem;border-radius:999px;background:var(--green-soft);color:#064E2B;margin-bottom:auto}
-.card.dark .badge{background:var(--green);color:#fff}
-.comp-note{font-size:.8rem;color:var(--light);margin-top:1rem;text-align:center}
-@media(max-width:860px){.grid2{grid-template-columns:1fr}}
 @media(max-width:860px){.nav-cta .btn{padding:.5rem .9rem;font-size:.8rem}}
+
+/* Pilot video */
+#video{scroll-margin-top:80px}
+.vid-frame{background:var(--ink);border-radius:var(--r-xl);padding:clamp(10px,1.6vw,18px);position:relative;overflow:hidden;box-shadow:0 30px 80px rgba(10,60,35,.18)}
+.vid-frame::after{content:'';position:absolute;right:-140px;bottom:-180px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(10,122,68,.45),rgba(10,122,68,0) 70%);pointer-events:none}
+.vid-frame video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:calc(var(--r-xl) - 14px);position:relative;z-index:1;outline:none}
+.vid-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 8px 4px;position:relative;z-index:2}
+.vid-speed{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.vid-speed span{font-size:.78rem;color:#98A29C;margin-right:4px}
+.vid-btn{font-size:.82rem;font-weight:500;padding:.5rem 1rem;border-radius:999px;color:#DDE4E0;background:rgba(255,255,255,.1);transition:background .2s,color .2s;display:inline-flex;align-items:center;gap:6px}
+.vid-btn:hover{background:rgba(255,255,255,.2)}
+.vid-btn.on{background:var(--green);color:#fff}
+.vid-actions{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:860px){.vid-frame{border-radius:28px}.vid-frame video{border-radius:18px}.vid-bar{padding:12px 4px 2px}}
 </style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -353,10 +359,10 @@ footer{padding-top:3.5rem}
     <a href="/" class="logo">Slotboost<span>.io</span></a>
     <div class="nav-pill" id="navLinks">
       <a href="#top" class="active">Home</a>
+      <a href="#video">Watch demo</a>
       <a href="#features">Features</a>
       <a href="#how-it-works">How it works</a>
       <a href="#roi">Results</a>
-      <a href="#compliance">Compliance</a>
     </div>
     <div class="nav-cta">
       <a href="https://app.slotboost.io/signin" class="btn btn-sm btn-login">Log in</a>
@@ -370,7 +376,8 @@ footer{padding-top:3.5rem}
     <div class="hero-grid">
       <div>
         <h1>Bring lapsed patients <em>back.</em></h1>
-        <p class="hero-sub">Slotboost.io is AI-assisted patient reactivation. It finds the patients who haven't returned, contacts them the right way, and shows you the revenue it recovered.</p>      </div>
+        <p class="hero-sub">Slotboost.io is AI-assisted patient reactivation. It finds the patients who haven't returned, contacts them the right way, and shows you the revenue it recovered.</p>
+      </div>
 
       <div class="wl" id="waitlist">
         <p class="wl-ctx">Apply for one of 3 complimentary, 3-month pilot places. We run the patient campaign for you. If it doesn't generate at least $1,000 in booked treatments, we pay you $250.</p>
@@ -390,6 +397,32 @@ footer{padding-top:3.5rem}
     <p class="note">Example dashboard. Illustrative figures.</p>
   </div>
 
+  <!-- VIDEO -->
+  <section id="video">
+    <div class="head center reveal">
+      <h2>See Slotboost.io in action.</h2>
+      <p>A 5-minute walkthrough of the pilot, from uploading your patient list to seeing the revenue recovered.</p>
+    </div>
+    <div class="vid-frame reveal">
+      <video id="pilotVideo" controls playsinline preload="metadata" poster="video/slotboost-pilot-poster.jpg" aria-label="Slotboost.io pilot walkthrough video">
+        <source src="video/slotboost-pilot.mp4" type="video/mp4">
+        Your browser can't play this video. <a href="video/slotboost-pilot.mp4">Download it here</a>.
+      </video>
+      <div class="vid-bar">
+        <div class="vid-speed" role="group" aria-label="Playback speed">
+          <span>Speed</span>
+          <button type="button" class="vid-btn" data-rate="1">1x</button>
+          <button type="button" class="vid-btn" data-rate="1.5">1.5x</button>
+          <button type="button" class="vid-btn" data-rate="2">2x</button>
+        </div>
+        <div class="vid-actions">
+          <button type="button" class="vid-btn" id="vidFs">Full screen</button>
+          <button type="button" class="vid-btn" id="vidCopy">Copy video link</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- FEATURES -->
   <section id="features">
     <div class="head reveal">
@@ -405,7 +438,7 @@ footer{padding-top:3.5rem}
       <div class="card reveal" style="transition-delay:.1s">
         <div class="num">02</div>
         <h3>Reach them the right way</h3>
-        <p>Short, friendly texts and emails go out only to patients who can be contacted: consent on record, quiet hours respected, STOP honored instantly, and nobody messaged twice.</p>
+        <p>Short, friendly texts and emails go out only to patients who can be contacted: consent on record, quiet hours respected, STOP honoured instantly, and nobody messaged twice.</p>
       </div>
       <div class="card reveal" style="transition-delay:.2s">
         <div class="num">03</div>
@@ -452,36 +485,6 @@ footer{padding-top:3.5rem}
     </div>
   </section>
 
-  <!-- COMPLIANCE -->
-  <section id="compliance">
-    <div class="head center reveal">
-      <h2>Built for healthcare rules from day one.</h2>
-      <p>Patient data and patient messaging are regulated. Slotboost.io is designed around those rules, so your clinic isn't taking on risk to win patients back.</p>
-    </div>
-    <div class="grid2">
-      <div class="card reveal">
-        <span class="badge">HIPAA</span>
-        <h3>Patient data, handled with care</h3>
-        <p>Slotboost.io acts as a business associate for your clinic. We only use the patient information needed to run your campaigns, and we don't sell or share it for any other purpose.</p>
-      </div>
-      <div class="card dark reveal" style="transition-delay:.1s">
-        <span class="badge">BAA</span>
-        <h3>Business Associate Agreement at sign-up</h3>
-        <p>Every clinic signs our Business Associate Agreement as part of creating an account, before any patient data can be uploaded, so the responsibilities on both sides are written down from the start.</p>
-      </div>
-      <div class="card reveal" style="transition-delay:.15s">
-        <span class="badge">TCPA</span>
-        <h3>Consent before every message</h3>
-        <p>Texts only go to patients with consent on record. Quiet hours are respected, STOP is honored instantly, and patients without consent are excluded automatically before you approve a campaign.</p>
-      </div>
-      <div class="card green reveal" style="transition-delay:.2s">
-        <span class="badge">Your control</span>
-        <h3>Nothing sends without your approval</h3>
-        <p>You preview exactly who will be contacted and what they will receive before anything goes out. Opt-outs are recorded and never messaged again.</p>
-      </div>
-    </div>
-  </section>
-
   <!-- CTA -->
   <section>
     <div class="cta reveal">
@@ -506,7 +509,7 @@ footer{padding-top:3.5rem}
       </div>
       <div>
         <h4>Product</h4>
-        <ul><li><a href="#how-it-works">How it works</a></li><li><a href="#features">Features</a></li><li><a href="#roi">Results</a></li><li><a href="#compliance">Compliance</a></li></ul>
+        <ul><li><a href="#video">Watch demo</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#features">Features</a></li><li><a href="#roi">Results</a></li></ul>
       </div>
       <div>
         <h4>Company</h4>
@@ -556,6 +559,34 @@ document.addEventListener('DOMContentLoaded',()=>{
   window.addEventListener('scroll',updateFab,{passive:true});
   window.addEventListener('resize',updateFab);
   updateFab();
+
+
+  // Pilot video: speed buttons, full screen, copy link
+  const vid=document.getElementById('pilotVideo');
+  if(vid){
+    const rateBtns=[...document.querySelectorAll('[data-rate]')];
+    const syncRate=()=>rateBtns.forEach(b=>b.classList.toggle('on',parseFloat(b.dataset.rate)===vid.playbackRate));
+    rateBtns.forEach(b=>b.addEventListener('click',()=>{vid.playbackRate=parseFloat(b.dataset.rate);syncRate()}));
+    vid.addEventListener('ratechange',syncRate);
+    vid.addEventListener('loadedmetadata',syncRate);
+    syncRate();
+    document.getElementById('vidFs').addEventListener('click',()=>{
+      if(vid.requestFullscreen)vid.requestFullscreen();
+      else if(vid.webkitEnterFullscreen)vid.webkitEnterFullscreen();
+      else if(vid.webkitRequestFullscreen)vid.webkitRequestFullscreen();
+    });
+    const copyBtn=document.getElementById('vidCopy');
+    copyBtn.addEventListener('click',async()=>{
+      const url='https://slotboost.io/#video';
+      try{await navigator.clipboard.writeText(url)}catch(e){const t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove()}
+      copyBtn.textContent='Link copied';setTimeout(()=>copyBtn.textContent='Copy video link',2000);
+    });
+  }
+  // Shared link https://slotboost.io/#video: land on the video once the page has finished laying out
+  if(location.hash==='#video'){
+    const goVideo=()=>{const t=document.getElementById('video');if(t)window.scrollTo({top:t.getBoundingClientRect().top+scrollY-16})};
+    window.addEventListener('load',()=>setTimeout(goVideo,100));
+  }
 
   // Smooth anchors + active nav pill
   document.querySelectorAll('a[href^="#"]').forEach(a=>{

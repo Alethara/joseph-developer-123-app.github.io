@@ -324,6 +324,14 @@ footer{padding-top:3.5rem}
 .vid-btn.on{background:var(--green);color:#fff}
 .vid-actions{display:flex;gap:6px;flex-wrap:wrap}
 @media(max-width:860px){.vid-frame{border-radius:28px}.vid-player{border-radius:18px}.vid-bar{padding:12px 4px 2px}.vid-big span{width:60px;height:60px}.vid-time{display:none}.vid-ctrl{gap:6px;padding:22px 8px 8px}}
+/* Founder note */
+.founder{max-width:760px;margin:0 auto;background:var(--card);border:1px solid rgba(255,255,255,.8);border-radius:var(--r-xl);padding:clamp(1.8rem,4vw,3.2rem)}
+.founder-top{display:flex;align-items:center;gap:14px;margin-bottom:1.6rem}
+.founder-top b{display:block;font-weight:500;color:var(--ink);line-height:1.3}
+.founder-top small{display:block;color:var(--muted);font-size:.82rem;line-height:1.3}
+.founder h2{margin-bottom:1.4rem}
+.founder p{font-size:1.02rem;line-height:1.7;color:#3F4743}
+.founder .sig{margin:1.6rem 0 0;font-weight:500;color:var(--ink)}
 </style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -432,9 +440,9 @@ footer{padding-top:3.5rem}
     </div>
     <div class="vid-frame reveal">
       <div class="vid-player" id="vidPlayer">
-        <video id="pilotVideo" src="slotboost-pilot.mp4" playsinline webkit-playsinline preload="metadata" poster="slotboost-pilot-poster.jpg" aria-label="Slotboost.io pilot walkthrough video"></video>
+        <video id="pilotVideo" src="video/slotboost-pilot.mp4" playsinline webkit-playsinline preload="metadata" poster="video/slotboost-pilot-poster.jpg" aria-label="Slotboost.io pilot walkthrough video"></video>
         <button type="button" class="vid-big" id="vidBig" aria-label="Play video"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></button>
-        <div class="vid-msg">This video couldn't be loaded. <a href="slotboost-pilot.mp4" style="text-decoration:underline">Try downloading it</a>.</div>
+        <div class="vid-msg">This video couldn't be loaded. <a href="video/slotboost-pilot.mp4" style="text-decoration:underline">Try downloading it</a>.</div>
         <div class="vid-ctrl">
           <button type="button" class="vid-ic" id="vcPlay" aria-label="Play/Pause"><svg class="i-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
           <div class="vid-seek" id="vcSeek"><div class="vid-track"><div class="vid-fill" id="vcFill"></div></div></div>
@@ -456,6 +464,21 @@ footer{padding-top:3.5rem}
           <button type="button" class="vid-btn" id="vidCopy">Copy video link</button>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER NOTE -->
+  <section id="founder">
+    <div class="founder reveal">
+      <div class="founder-top">
+        <div><b>Joseph Nogbou</b><small>Founder, Slotboost.io &middot; Doctor in training, University of Cambridge</small></div>
+      </div>
+      <h2>Why I built this.</h2>
+      <p>I'm Joseph, and I'm a doctor in training at Cambridge. I built Slotboost.io because of a problem that's easy to see and almost nobody fixes: clinics are full of patients who loved their results and simply never rebooked.</p>
+      <p>It isn't that anyone stopped caring. Your front desk is busy with the people in front of them, so the list of patients who drifted away just sits there, quietly costing you revenue, while those patients miss care they wanted.</p>
+      <p>The data is already in your system. What's missing is someone to use it. So I built that someone: it finds who's overdue, reaches out respectfully, and shows you exactly what came back, with no vanity metrics. Because I train as a doctor, patient trust and privacy come first. That's why it's HIPAA-compliant and why it only contacts people who have given consent.</p>
+      <p>I'm taking on a small number of pilot clinics so I can work closely with each one and get this right. If that sounds like you, <a href="#waitlist" style="color:var(--green);text-decoration:underline">apply for a pilot</a>.</p>
+      <p class="sig">Joseph Nogbou</p>
     </div>
   </section>
 

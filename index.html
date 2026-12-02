@@ -288,7 +288,34 @@ footer{padding-top:3.5rem}
 #video{scroll-margin-top:80px}
 .vid-frame{background:var(--ink);border-radius:var(--r-xl);padding:clamp(10px,1.6vw,18px);position:relative;overflow:hidden;box-shadow:0 30px 80px rgba(10,60,35,.18)}
 .vid-frame::after{content:'';position:absolute;right:-140px;bottom:-180px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(10,122,68,.45),rgba(10,122,68,0) 70%);pointer-events:none}
-.vid-frame video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:calc(var(--r-xl) - 14px);position:relative;z-index:1;outline:none}
+.vid-frame{max-width:960px;margin:0 auto}
+.vid-player{position:relative;z-index:1;background:#000;border-radius:calc(var(--r-xl) - 14px);overflow:hidden;line-height:0;user-select:none;-webkit-user-select:none}
+.vid-player video{display:block;width:100%;max-height:70vh;aspect-ratio:16/9;background:#000;object-fit:contain;outline:none}
+.vid-big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2;cursor:pointer}
+.vid-big span{width:76px;height:76px;border-radius:50%;background:rgba(10,122,68,.92);display:flex;align-items:center;justify-content:center;transition:transform .2s,opacity .2s}
+.vid-big:hover span{transform:scale(1.07)}
+.vid-big svg{width:30px;height:30px;fill:#fff;margin-left:4px}
+.vid-player.playing .vid-big{opacity:0;pointer-events:none}
+.vid-ctrl{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;gap:10px;padding:26px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.75));line-height:1;transition:opacity .25s}
+.vid-player.playing.idle .vid-ctrl{opacity:0}
+.vid-player.playing.idle{cursor:none}
+.vid-ic{flex-shrink:0;min-width:36px;height:36px;padding:0 10px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:.82rem;font-weight:600;background:rgba(255,255,255,.14);touch-action:manipulation}
+.vid-ic:hover{background:rgba(255,255,255,.28)}
+.vid-ic svg{width:16px;height:16px;fill:#fff}
+.vid-ic .i-pause,.vid-player.playing .vid-ic .i-play{display:none}
+.vid-player.playing .vid-ic .i-pause{display:block}
+.vid-seek{flex:1;min-width:0;height:36px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+.vid-track{position:relative;width:100%;height:5px;border-radius:5px;background:rgba(255,255,255,.3)}
+.vid-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:5px;background:var(--green)}
+.vid-time{color:#fff;font-size:.75rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vid-msg{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:4;text-align:center;color:#fff;font-size:.9rem;line-height:1.4;padding:0 20px;display:none}
+.vid-player.err .vid-msg{display:block}
+.vid-player.err .vid-big{display:none}
+.vid-player:fullscreen,.vid-player.pseudo-fs{border-radius:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.vid-player.pseudo-fs{position:fixed;inset:0;z-index:9999}
+.vid-player:fullscreen video,.vid-player.pseudo-fs video{max-height:100%;height:100%;aspect-ratio:auto}
+.vid-player:-webkit-full-screen{border-radius:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.vid-player:-webkit-full-screen video{max-height:100%;height:100%;aspect-ratio:auto}
 .vid-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 8px 4px;position:relative;z-index:2}
 .vid-speed{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .vid-speed span{font-size:.78rem;color:#98A29C;margin-right:4px}
@@ -296,7 +323,7 @@ footer{padding-top:3.5rem}
 .vid-btn:hover{background:rgba(255,255,255,.2)}
 .vid-btn.on{background:var(--green);color:#fff}
 .vid-actions{display:flex;gap:6px;flex-wrap:wrap}
-@media(max-width:860px){.vid-frame{border-radius:28px}.vid-frame video{border-radius:18px}.vid-bar{padding:12px 4px 2px}}
+@media(max-width:860px){.vid-frame{border-radius:28px}.vid-player{border-radius:18px}.vid-bar{padding:12px 4px 2px}.vid-big span{width:60px;height:60px}.vid-time{display:none}.vid-ctrl{gap:6px;padding:22px 8px 8px}}
 </style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -404,10 +431,20 @@ footer{padding-top:3.5rem}
       <p>A 5-minute walkthrough of the pilot, from uploading your patient list to seeing the revenue recovered.</p>
     </div>
     <div class="vid-frame reveal">
-      <video id="pilotVideo" controls playsinline preload="metadata" poster="video/slotboost-pilot-poster.jpg" aria-label="Slotboost.io pilot walkthrough video">
-        <source src="video/slotboost-pilot.mp4" type="video/mp4">
-        Your browser can't play this video. <a href="video/slotboost-pilot.mp4">Download it here</a>.
-      </video>
+      <div class="vid-player" id="vidPlayer">
+        <video id="pilotVideo" playsinline preload="metadata" poster="video/slotboost-pilot-poster.jpg" aria-label="Slotboost.io pilot walkthrough video">
+          <source src="video/slotboost-pilot.mp4" type="video/mp4">
+        </video>
+        <button type="button" class="vid-big" id="vidBig" aria-label="Play video"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></button>
+        <div class="vid-msg">This video couldn't be loaded. <a href="video/slotboost-pilot.mp4" style="text-decoration:underline">Try downloading it</a>.</div>
+        <div class="vid-ctrl">
+          <button type="button" class="vid-ic" id="vcPlay" aria-label="Play/Pause"><svg class="i-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+          <div class="vid-seek" id="vcSeek"><div class="vid-track"><div class="vid-fill" id="vcFill"></div></div></div>
+          <span class="vid-time" id="vcTime">0:00 / 0:00</span>
+          <button type="button" class="vid-ic" id="vcSpeed" aria-label="Playback speed">1x</button>
+          <button type="button" class="vid-ic" id="vcFs" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg></button>
+        </div>
+      </div>
       <div class="vid-bar">
         <div class="vid-speed" role="group" aria-label="Playback speed">
           <span>Speed</span>
@@ -564,23 +601,86 @@ document.addEventListener('DOMContentLoaded',()=>{
   // Pilot video: speed buttons, full screen, copy link
   const vid=document.getElementById('pilotVideo');
   if(vid){
+    const box=document.getElementById('vidPlayer');
     const rateBtns=[...document.querySelectorAll('[data-rate]')];
-    const syncRate=()=>rateBtns.forEach(b=>b.classList.toggle('on',parseFloat(b.dataset.rate)===vid.playbackRate));
-    rateBtns.forEach(b=>b.addEventListener('click',()=>{vid.playbackRate=parseFloat(b.dataset.rate);syncRate()}));
+    const speedBtn=document.getElementById('vcSpeed');
+    const fill=document.getElementById('vcFill'),timeEl=document.getElementById('vcTime'),seek=document.getElementById('vcSeek');
+    const rates=[1,1.5,2];
+    const fmt=t=>{if(!isFinite(t))t=0;const m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+(s<10?'0':'')+s};
+    const toggle=()=>{
+      if(vid.paused||vid.ended){const p=vid.play();if(p&&p.catch)p.catch(()=>{})}else vid.pause();
+    };
+    const syncPlay=()=>{box.classList.toggle('playing',!vid.paused&&!vid.ended);poke()};
+    const syncRate=()=>{
+      rateBtns.forEach(b=>b.classList.toggle('on',parseFloat(b.dataset.rate)===vid.playbackRate));
+      speedBtn.textContent=vid.playbackRate+'x';
+    };
+    const setRate=r=>{vid.playbackRate=r;vid.defaultPlaybackRate=r;syncRate()};
+    const syncTime=()=>{
+      const d=vid.duration||0;
+      fill.style.width=(d?vid.currentTime/d*100:0)+'%';
+      timeEl.textContent=fmt(vid.currentTime)+' / '+fmt(d);
+    };
+    // idle auto-hide of controls while playing
+    let idleT;
+    function poke(){box.classList.remove('idle');clearTimeout(idleT);if(!vid.paused)idleT=setTimeout(()=>box.classList.add('idle'),2500)}
+    ['mousemove','touchstart','pointerdown','keydown'].forEach(ev=>box.addEventListener(ev,poke,{passive:true}));
+
+    document.getElementById('vidBig').addEventListener('click',toggle);
+    document.getElementById('vcPlay').addEventListener('click',toggle);
+    vid.addEventListener('click',toggle);
+    vid.addEventListener('play',syncPlay);vid.addEventListener('pause',syncPlay);vid.addEventListener('ended',syncPlay);
+    vid.addEventListener('timeupdate',syncTime);vid.addEventListener('loadedmetadata',()=>{syncTime();syncRate()});
+    vid.addEventListener('durationchange',syncTime);
     vid.addEventListener('ratechange',syncRate);
-    vid.addEventListener('loadedmetadata',syncRate);
-    syncRate();
-    document.getElementById('vidFs').addEventListener('click',()=>{
-      if(vid.requestFullscreen)vid.requestFullscreen();
-      else if(vid.webkitEnterFullscreen)vid.webkitEnterFullscreen();
-      else if(vid.webkitRequestFullscreen)vid.webkitRequestFullscreen();
+    vid.addEventListener('error',()=>box.classList.add('err'),true);
+    const srcEl=vid.querySelector('source');if(srcEl)srcEl.addEventListener('error',()=>box.classList.add('err'));
+
+    // seeking (click / drag / touch)
+    let dragging=false;
+    const seekTo=e=>{const r=seek.getBoundingClientRect();const p=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));if(vid.duration)vid.currentTime=p*vid.duration;syncTime()};
+    seek.addEventListener('pointerdown',e=>{dragging=true;try{seek.setPointerCapture(e.pointerId)}catch(_){}seekTo(e)});
+    seek.addEventListener('pointermove',e=>{if(dragging)seekTo(e)});
+    ['pointerup','pointercancel'].forEach(ev=>seek.addEventListener(ev,()=>{dragging=false}));
+
+    // speed: in-player button cycles, buttons below set directly
+    speedBtn.addEventListener('click',()=>{const i=rates.indexOf(vid.playbackRate);setRate(rates[(i+1)%rates.length])});
+    rateBtns.forEach(b=>b.addEventListener('click',()=>setRate(parseFloat(b.dataset.rate))));
+
+    // full screen: fullscreen the wrapper so custom controls stay visible; CSS fallback for iPhone
+    const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+    const isFs=()=>fsEl()===box||box.classList.contains('pseudo-fs');
+    const enter=()=>{
+      if(box.requestFullscreen)return box.requestFullscreen().catch(()=>box.classList.add('pseudo-fs'));
+      if(box.webkitRequestFullscreen)return box.webkitRequestFullscreen();
+      box.classList.add('pseudo-fs');document.body.style.overflow='hidden';
+    };
+    const exit=()=>{
+      if(box.classList.contains('pseudo-fs')){box.classList.remove('pseudo-fs');document.body.style.overflow='';return}
+      if(document.exitFullscreen)document.exitFullscreen();else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
+    };
+    const fsToggle=()=>isFs()?exit():enter();
+    document.getElementById('vcFs').addEventListener('click',fsToggle);
+    document.getElementById('vidFs').addEventListener('click',fsToggle);
+    vid.addEventListener('dblclick',fsToggle);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('pseudo-fs'))exit()});
+
+    // keyboard: space/k play, arrows seek
+    box.tabIndex=0;
+    box.addEventListener('keydown',e=>{
+      if(e.target.closest('button'))return;
+      if(e.key===' '||e.key==='k'){e.preventDefault();toggle()}
+      else if(e.key==='ArrowRight')vid.currentTime+=5;
+      else if(e.key==='ArrowLeft')vid.currentTime-=5;
     });
+
     const copyBtn=document.getElementById('vidCopy');
     copyBtn.addEventListener('click',async()=>{
       const url='https://slotboost.io/#video';
       try{await navigator.clipboard.writeText(url)}catch(e){const t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove()}
       copyBtn.textContent='Link copied';setTimeout(()=>copyBtn.textContent='Copy video link',2000);
     });
+    syncRate();syncTime();
   }
   // Shared link https://slotboost.io/#video: land on the video once the page has finished laying out
   if(location.hash==='#video'){

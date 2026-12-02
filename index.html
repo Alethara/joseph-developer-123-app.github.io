@@ -432,11 +432,9 @@ footer{padding-top:3.5rem}
     </div>
     <div class="vid-frame reveal">
       <div class="vid-player" id="vidPlayer">
-        <video id="pilotVideo" playsinline preload="metadata" poster="video/slotboost-pilot-poster.jpg" aria-label="Slotboost.io pilot walkthrough video">
-          <source src="video/slotboost-pilot.mp4" type="video/mp4">
-        </video>
+        <video id="pilotVideo" src="slotboost-pilot.mp4" playsinline webkit-playsinline preload="metadata" poster="slotboost-pilot-poster.jpg" aria-label="Slotboost.io pilot walkthrough video"></video>
         <button type="button" class="vid-big" id="vidBig" aria-label="Play video"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></button>
-        <div class="vid-msg">This video couldn't be loaded. <a href="video/slotboost-pilot.mp4" style="text-decoration:underline">Try downloading it</a>.</div>
+        <div class="vid-msg">This video couldn't be loaded. <a href="slotboost-pilot.mp4" style="text-decoration:underline">Try downloading it</a>.</div>
         <div class="vid-ctrl">
           <button type="button" class="vid-ic" id="vcPlay" aria-label="Play/Pause"><svg class="i-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
           <div class="vid-seek" id="vcSeek"><div class="vid-track"><div class="vid-fill" id="vcFill"></div></div></div>
@@ -609,7 +607,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     const rates=[1,1.5,2,3];
     const fmt=t=>{if(!isFinite(t))t=0;const m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+(s<10?'0':'')+s};
     const toggle=()=>{
-      if(vid.paused||vid.ended){const p=vid.play();if(p&&p.catch)p.catch(()=>{})}else vid.pause();
+      if(vid.paused||vid.ended){const p=vid.play();if(p&&p.catch)p.catch(err=>{if(err&&err.name!=='AbortError'&&err.name!=='NotAllowedError')box.classList.add('err')})}else vid.pause();
     };
     const syncPlay=()=>{box.classList.toggle('playing',!vid.paused&&!vid.ended);poke()};
     const syncRate=()=>{
@@ -634,8 +632,8 @@ document.addEventListener('DOMContentLoaded',()=>{
     vid.addEventListener('timeupdate',syncTime);vid.addEventListener('loadedmetadata',()=>{syncTime();syncRate()});
     vid.addEventListener('durationchange',syncTime);
     vid.addEventListener('ratechange',syncRate);
-    vid.addEventListener('error',()=>box.classList.add('err'),true);
-    const srcEl=vid.querySelector('source');if(srcEl)srcEl.addEventListener('error',()=>box.classList.add('err'));
+    vid.addEventListener('error',()=>{if(vid.error)box.classList.add('err')});
+    vid.addEventListener('loadeddata',()=>box.classList.remove('err'));
 
     // seeking (click / drag / touch)
     let dragging=false;

@@ -332,6 +332,13 @@ footer{padding-top:3.5rem}
 .founder h2{margin-bottom:1.4rem}
 .founder p{font-size:1.02rem;line-height:1.7;color:#3F4743}
 .founder .sig{margin:1.6rem 0 0;font-weight:500;color:var(--ink)}
+/* Compliance */
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.grid2 .card{min-height:240px}
+.card .badge{align-self:flex-start;font-size:.72rem;font-weight:500;padding:.35rem .9rem;border-radius:999px;background:var(--green-soft);color:#064E2B;margin-bottom:auto}
+.card.dark .badge{background:var(--green);color:#fff}
+.comp-note{font-size:.8rem;color:var(--light);margin-top:1rem;text-align:center}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -398,6 +405,7 @@ footer{padding-top:3.5rem}
       <a href="#features">Features</a>
       <a href="#how-it-works">How it works</a>
       <a href="#roi">Results</a>
+      <a href="#compliance">Compliance</a>
     </div>
     <div class="nav-cta">
       <a href="https://app.slotboost.io/signin" class="btn btn-sm btn-login">Log in</a>
@@ -475,7 +483,7 @@ footer{padding-top:3.5rem}
       </div>
       <h2>Why I built this.</h2>
       <p>I'm Joseph, and I'm a doctor in training at Cambridge. I built Slotboost.io because of a problem that's easy to see and almost nobody fixes: clinics are full of patients who loved their results and simply never rebooked.</p>
-      <p>It isn't that anyone stopped caring. Your front desk is busy with the people in front of them, so the list of patients who drifted away just sits there, costing you revenue, while those patients miss care they wanted.</p>
+      <p>It isn't that anyone stopped caring. Your front desk is busy with the people in front of them, so the list of patients who drifted away just sits there, quietly costing you revenue, while those patients miss care they wanted.</p>
       <p>The data is already in your system. What's missing is someone to use it. So I built that someone: it finds who's overdue, reaches out respectfully, and shows you exactly what came back, with no vanity metrics. Because I train as a doctor, patient trust and privacy come first. That's why it's HIPAA-compliant and why it only contacts people who have given consent.</p>
       <p>I'm taking on a small number of pilot clinics so I can work closely with each one and get this right. If that sounds like you, <a href="#waitlist" style="color:var(--green);text-decoration:underline">apply for a pilot</a>.</p>
       <p class="sig">Joseph Nogbou</p>
@@ -544,6 +552,36 @@ footer{padding-top:3.5rem}
     </div>
   </section>
 
+  <!-- COMPLIANCE -->
+  <section id="compliance">
+    <div class="head center reveal">
+      <h2>Built for healthcare rules from day one.</h2>
+      <p>Patient data and patient messaging are regulated. Slotboost.io is designed around those rules, so your clinic isn't taking on risk to win patients back.</p>
+    </div>
+    <div class="grid2">
+      <div class="card reveal">
+        <span class="badge">HIPAA</span>
+        <h3>Patient data, handled with care</h3>
+        <p>Slotboost.io acts as a business associate for your clinic. We only use the patient information needed to run your campaigns, and we don't sell or share it for any other purpose.</p>
+      </div>
+      <div class="card dark reveal" style="transition-delay:.1s">
+        <span class="badge">BAA</span>
+        <h3>Business Associate Agreement at sign-up</h3>
+        <p>Every clinic signs our Business Associate Agreement as part of creating an account, before any patient data can be uploaded, so the responsibilities on both sides are written down from the start.</p>
+      </div>
+      <div class="card reveal" style="transition-delay:.15s">
+        <span class="badge">TCPA</span>
+        <h3>Consent before every message</h3>
+        <p>Texts only go to patients with consent on record. Quiet hours are respected, STOP is honored instantly, and patients without consent are excluded automatically before you approve a campaign.</p>
+      </div>
+      <div class="card green reveal" style="transition-delay:.2s">
+        <span class="badge">Your control</span>
+        <h3>Nothing sends without your approval</h3>
+        <p>You preview exactly who will be contacted and what they will receive before anything goes out. Opt-outs are recorded and never messaged again.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- CTA -->
   <section>
     <div class="cta reveal">
@@ -568,7 +606,7 @@ footer{padding-top:3.5rem}
       </div>
       <div>
         <h4>Product</h4>
-        <ul><li><a href="#video">Watch demo</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#features">Features</a></li><li><a href="#roi">Results</a></li></ul>
+        <ul><li><a href="#video">Watch demo</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#features">Features</a></li><li><a href="#roi">Results</a></li><li><a href="#compliance">Compliance</a></li></ul>
       </div>
       <div>
         <h4>Company</h4>

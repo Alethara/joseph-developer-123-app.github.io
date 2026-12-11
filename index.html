@@ -21,7 +21,7 @@
 <link rel="canonical" href="https://slotboost.io/">
 <meta property="og:site_name" content="Slotboost">
 <meta name="twitter:card" content="summary">
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="robots" content="index, follow, noimageindex, max-snippet:-1, max-image-preview:large">
 <meta property="og:title" content="Slotboost.io | Patient Reactivation for US Clinics">
 <meta property="og:description" content="Bring lapsed patients back. Slotboost.io finds who has not returned, contacts them with consent-checked messages, and shows the revenue recovered.">
 <meta property="og:type" content="website">
@@ -326,12 +326,31 @@ footer{padding-top:3.5rem}
 @media(max-width:860px){.vid-frame{border-radius:28px}.vid-player{border-radius:18px}.vid-bar{padding:12px 4px 2px}.vid-big span{width:60px;height:60px}.vid-time{display:none}.vid-ctrl{gap:6px;padding:22px 8px 8px}}
 /* Founder note */
 .founder{max-width:760px;margin:0 auto;background:var(--card);border:1px solid rgba(255,255,255,.8);border-radius:var(--r-xl);padding:clamp(1.8rem,4vw,3.2rem)}
-.founder-top{display:flex;align-items:center;gap:14px;margin-bottom:1.6rem}
+.founder-top{display:flex;align-items:center;gap:20px;margin-bottom:1.6rem}
 .founder-top b{display:block;font-weight:500;color:var(--ink);line-height:1.3}
 .founder-top small{display:block;color:var(--muted);font-size:.82rem;line-height:1.3}
 .founder h2{margin-bottom:1.4rem}
 .founder p{font-size:1.02rem;line-height:1.7;color:#3F4743}
 .founder .sig{margin:1.6rem 0 0;font-weight:500;color:var(--ink)}
+
+/* Offer / pricing / founder photo */
+.wl-price{font-size:2.1rem;font-weight:200;letter-spacing:-.04em;line-height:1;color:var(--ink);margin-bottom:.7rem}
+.wl-price small{font-size:.9rem;font-weight:400;letter-spacing:0;color:var(--muted);margin-left:4px}
+.cta .wl-price{color:#fff}.cta .wl-price small{color:#B5BDB8}
+.btn-block{width:100%;padding:.9rem 1rem;font-size:.92rem;text-align:center}
+.wl-sub{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:.9rem;font-size:.84rem}
+.wl-sub a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.wl-sub a:hover{color:var(--green)}
+.cta .wl-sub a{color:#DDE4E0}.cta .wl-sub a:hover{color:#fff}
+.price-card .big{margin-bottom:.4rem}
+.price-card h3{margin-top:1rem}
+.ticks{margin-top:1rem;display:flex;flex-direction:column;gap:.7rem}
+.ticks li{position:relative;padding-left:1.7rem;font-size:.95rem;color:var(--muted);line-height:1.5}
+.ticks li::before{content:'';position:absolute;left:0;top:.45em;width:.9rem;height:.9rem;border-radius:50%;background:var(--green-mid) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.2 2.2 4.8-4.8' fill='none' stroke='%230A7A44' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.price-card .btn{align-self:flex-start;margin-top:1.6rem}
+.card.dark .wl-sub{margin-top:1.1rem}
+.photo{position:relative;flex-shrink:0;width:clamp(96px,22vw,128px);height:clamp(96px,22vw,128px);border-radius:50%;overflow:hidden;background:var(--green-soft);color:var(--green);display:flex;align-items:center;justify-content:center;font-weight:400;font-size:1.8rem;letter-spacing:.02em}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* Compliance */
 .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .grid2 .card{min-height:240px}
@@ -406,10 +425,11 @@ footer{padding-top:3.5rem}
       <a href="#how-it-works">How it works</a>
       <a href="#roi">Results</a>
       <a href="#compliance">Compliance</a>
+      <a href="#pricing">Pricing</a>
     </div>
     <div class="nav-cta">
       <a href="https://app.slotboost.io/signin" class="btn btn-sm btn-login">Log in</a>
-      <a href="https://app.slotboost.io/signup" class="btn btn-sm btn-green">Sign up</a>
+      <a href="https://app.slotboost.io/signup" class="btn btn-sm btn-green">Get started</a>
       <div class="menu-btn" id="menuBtn" role="button" tabindex="0" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></div>
     </div>
   </nav>
@@ -423,8 +443,10 @@ footer{padding-top:3.5rem}
       </div>
 
       <div class="wl" id="waitlist">
-        <p class="wl-ctx">Apply for one of our 2 remaining complimentary, 3-month pilot places (1 of 3 already taken). We run the patient campaign for you. If it doesn't generate at least $1,000 in booked treatments, we pay you $250.</p>
-        <div class="wl-btns"><a href="https://app.slotboost.io/signin" class="btn btn-login">Log in</a><a href="https://app.slotboost.io/signup" class="btn btn-green">Sign up</a></div>
+        <div class="wl-price">$299<small>/month</small></div>
+        <p class="wl-ctx">We run the patient campaign for you, and you approve every message before it goes out. If it doesn't bring in $1,000 in revenue in your first 90 days, you get all your money back.</p>
+        <a href="https://app.slotboost.io/signup" class="btn btn-green btn-block">Start with the 90-day guarantee</a>
+        <div class="wl-sub"><a href="mailto:joseph@slotboost.io?subject=Free%20estimate&amp;body=Approx.%20number%20of%20patients%20who%20visited%20in%20the%20last%2024%20months%3A%0AAverage%20Botox%20visit%20value%3A">Email me for a free estimate</a><a href="https://app.slotboost.io/signin">Log in</a></div>
       </div>
     </div>
 
@@ -444,7 +466,7 @@ footer{padding-top:3.5rem}
   <section id="video">
     <div class="head center reveal">
       <h2>See Slotboost.io in action.</h2>
-      <p>A 5-minute walkthrough of the pilot, from uploading your patient list to seeing the revenue recovered.</p>
+      <p>A 5-minute walkthrough, from uploading your patient list to seeing the revenue recovered.</p>
     </div>
     <div class="vid-frame reveal">
       <div class="vid-player" id="vidPlayer">
@@ -479,13 +501,14 @@ footer{padding-top:3.5rem}
   <section id="founder">
     <div class="founder reveal">
       <div class="founder-top">
+        <div class="photo" aria-hidden="true">JN<img src="josephpicture.png" alt="" width="128" height="128" loading="lazy" decoding="async" draggable="false" onerror="this.remove()"></div>
         <div><b>Joseph Nogbou</b><small>Founder, Slotboost.io &middot; Doctor in training, University of Cambridge</small></div>
       </div>
       <h2>Why I built this.</h2>
       <p>I'm Joseph, and I'm a doctor in training at Cambridge. I built Slotboost.io because of a problem that's easy to see and almost nobody fixes: clinics are full of patients who loved their results and simply never rebooked.</p>
       <p>It isn't that anyone stopped caring. Your front desk is busy with the people in front of them, so the list of patients who drifted away just sits there, quietly costing you revenue, while those patients miss care they wanted.</p>
       <p>The data is already in your system. What's missing is someone to use it. So I built that someone: it finds who's overdue, reaches out respectfully, and shows you exactly what came back, with no vanity metrics. Because I train as a doctor, patient trust and privacy come first. That's why it's HIPAA-compliant and why it only contacts people who have given consent.</p>
-      <p>I'm taking on a small number of pilot clinics so I can work closely with each one and get this right. If that sounds like you, <a href="#waitlist" style="color:var(--green);text-decoration:underline">apply for a pilot</a>.</p>
+      <p>I'm onboarding clinics personally while Slotboost.io is young, so I can work closely with each one and get this right. If that sounds like you, <a href="https://app.slotboost.io/signup" style="color:var(--green);text-decoration:underline">start with the 90-day guarantee</a>, or <a href="mailto:joseph@slotboost.io?subject=Free%20estimate&amp;body=Approx.%20number%20of%20patients%20who%20visited%20in%20the%20last%2024%20months%3A%0AAverage%20Botox%20visit%20value%3A" style="color:var(--green);text-decoration:underline">email me</a> and I'll estimate what your overdue patients could be worth first.</p>
       <p class="sig">Joseph Nogbou</p>
     </div>
   </section>
@@ -582,16 +605,46 @@ footer{padding-top:3.5rem}
     </div>
   </section>
 
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="head center reveal">
+      <h2>One plan, one price.</h2>
+      <p>Everything you need to win lapsed patients back, with a guarantee that puts the risk on us.</p>
+    </div>
+    <div class="grid2">
+      <div class="card price-card reveal">
+        <span class="badge">Slotboost.io</span>
+        <div class="wl-price" style="margin-top:1.4rem">$299<small>/month</small></div>
+        <ul class="ticks">
+          <li>Overdue patients found from your exported patient list</li>
+          <li>Campaigns sent only to patients who can be contacted, previewed and approved by you first</li>
+          <li>Replies in one simple inbox</li>
+          <li>A dashboard that counts completed visits only</li>
+          <li>Business Associate Agreement signed at sign-up</li>
+        </ul>
+      </div>
+      <div class="card dark price-card reveal" style="transition-delay:.1s">
+        <span class="badge">Guarantee</span>
+        <h3>90 days, or your money back.</h3>
+        <p>If Slotboost.io doesn't bring in $1,000 in revenue in your first 90 days, we refund everything you've paid.</p>
+        <a href="https://app.slotboost.io/signup" class="btn btn-green">Start with the 90-day guarantee</a>
+        <div class="wl-sub"><a href="mailto:joseph@slotboost.io?subject=Free%20estimate&amp;body=Approx.%20number%20of%20patients%20who%20visited%20in%20the%20last%2024%20months%3A%0AAverage%20Botox%20visit%20value%3A" style="color:#DDE4E0">Email me for a free estimate</a></div>
+      </div>
+    </div>
+  </section>
+
   <!-- CTA -->
   <section>
     <div class="cta reveal">
       <div style="position:relative;z-index:2">
         <h2>Your next appointments are already on your list.</h2>
-        <p>We're opening 3 pilot places for clinics, and 1 is already taken, so 2 remain. It's complimentary for 3 months, and in return we ask for your honest feedback and a few short conversations to help us improve Slotboost.io.</p>
+        <p>Start with a 90-day money-back guarantee. We run the campaign, you approve every message, and your dashboard shows exactly what came back. Want to see the numbers first? Email me your patient count and average visit value and I'll estimate what your overdue list could be worth.</p>
       </div>
       <div class="wl">
-        <p class="wl-ctx">Apply for one of our 2 remaining complimentary, 3-month pilot places (1 of 3 already taken). We run the patient campaign for you. If it doesn't generate at least $1,000 in booked treatments, we pay you $250.</p>
-        <div class="wl-btns"><a href="https://app.slotboost.io/signin" class="btn btn-login">Log in</a><a href="https://app.slotboost.io/signup" class="btn btn-green">Sign up</a></div>
+        <div class="wl-price">$299<small>/month</small></div>
+        <p class="wl-ctx">We run the patient campaign for you, and you approve every message before it goes out. If it doesn't bring in $1,000 in revenue in your first 90 days, you get all your money back.</p>
+        <a href="https://app.slotboost.io/signup" class="btn btn-green btn-block">Start with the 90-day guarantee</a>
+        <div class="wl-sub"><a href="mailto:joseph@slotboost.io?subject=Free%20estimate&amp;body=Approx.%20number%20of%20patients%20who%20visited%20in%20the%20last%2024%20months%3A%0AAverage%20Botox%20visit%20value%3A">Email me for a free estimate</a><a href="https://app.slotboost.io/signin">Log in</a></div>
       </div>
     </div>
   </section>
@@ -606,7 +659,7 @@ footer{padding-top:3.5rem}
       </div>
       <div>
         <h4>Product</h4>
-        <ul><li><a href="#video">Watch demo</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#features">Features</a></li><li><a href="#roi">Results</a></li><li><a href="#compliance">Compliance</a></li></ul>
+        <ul><li><a href="#video">Watch demo</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#features">Features</a></li><li><a href="#roi">Results</a></li><li><a href="#compliance">Compliance</a></li><li><a href="#pricing">Pricing</a></li></ul>
       </div>
       <div>
         <h4>Company</h4>
@@ -619,7 +672,7 @@ footer{padding-top:3.5rem}
 </div>
 </div>
 
-<a href="#waitlist" class="btn btn-green fab">Sign up</a>
+<a href="https://app.slotboost.io/signup" class="btn btn-green fab">Get started</a>
 
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
@@ -645,7 +698,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     });
   });
   if(new URLSearchParams(location.search).get('waitlist')==='joined'){
-    document.querySelectorAll('.js-form-success').forEach(m=>{m.textContent="Thanks! Your pilot application is in. Check your inbox for a confirmation email.";m.style.display='block'});
+    document.querySelectorAll('.js-form-success').forEach(m=>{m.textContent="Thanks! Check your inbox for a confirmation email.";m.style.display='block'});
     const t=document.getElementById('waitlist');
     if(t)setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'center'}),300);
   }
